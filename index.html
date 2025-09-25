@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY TO DO LIST</title>
+    <style>
+        #container{
+            background-color:#fcbf49;
+            padding: 20px;
+            border: 10px solid black;
+            border-radius: 20px;
+            text-align:  center;
+             width:50%;
+            margin: 50px auto;   
+        }
+        #add{
+            color: white;
+            background-color: black;
+            padding: 2px;
+            border-radius: 10px;
+        }
+        #remove{
+            color: white;
+            background-color: black;
+            padding: 2px;
+            border-radius: 10px;
+        }
+        #color{
+            color: white;
+            background-color: black;
+            padding: 2px;
+            border-radius: 10px;
+        }
+        #input{
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div id ="container">
+        <h1 id ="header">MY TO DO LIST</h1>
+        <input id ="input" type="text"  placeholder="type your task">
+        <button id="add">add task</button>
+        <button id="remove">remove</button>
+        <button id="color">change color</button>
+        <ul id ="tasklist"></ul>
+    </div>
+    <script>
+    let container = document.querySelector("#container");
+    let header = document.querySelector("#header");
+    let input = document.querySelector("#input");
+    let tasklist = document.querySelector("#tasklist");
+    let add = document.querySelector("#add");
+    let remove = document.querySelector("#remove");
+    let color = document.querySelector("#color");
+    let colors =["#da627d","#00a8e8","#fcb9b2","#47b38b","#fcbf49"]
+    let i = 0
+    add.addEventListener("click", () => {
+       let s =input.value.trim() ;
+       if(s==""){
+        return;
+       }      
+      tasklist.innerHTML+= "<li>"+s+"</li>";
+      input.value="";
+    })   
+    remove.addEventListener("click", () => {
+       if(tasklist.firstElementChild){
+        tasklist.removeChild(tasklist.lastElementChild)
+       } })
+    color.addEventListener("click", () => {
+        container.style.backgroundColor =colors[i];
+        i = (i+1)%colors.length;        
+    })
+    </script>
+</body>
+</html>
